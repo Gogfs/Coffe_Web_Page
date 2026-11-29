@@ -1,3 +1,26 @@
+<?php
+require_once "conexao.php";
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $nome = $_POST["nome"];
+    $email = $_POST["email"];
+    $data_nasc = $_POST["data_nasc"];
+
+    if($nome == "" || $email == "" || $data_nasc == ""){
+        return "ERRO";
+    }
+    else {
+        $sql = "INSERT INTO Clientes(nome, email, data_nasc) VALUES ('$nome', '$email', '$data_nasc')";
+        $conexao->query($sql);
+        $nome = "";
+        $email = "";
+        $area_interesse = "";
+    }
+}
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -122,7 +145,7 @@
     </section>
 
     <div class="form-box">
-        <form action="" class="form">
+        <form action="cadastro.php" class="form" method="POST">
             <div>
                 <label for="nome">Nome</label>
                 <input type="text" name="nome" id="">
