@@ -1,24 +1,44 @@
+
 <?php
 require_once "conexao.php";
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST'){
-    $nome = $_POST["nome"];
-    $email = $_POST["email"];
+$mensagem = "";
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $nome = trim($_POST["nome"]);
+    $email = trim($_POST["email"]);
     $data_nasc = $_POST["data_nasc"];
 
-    if($nome == "" || $email == "" || $data_nasc == ""){
-        return "ERRO";
-    }
-    else {
-        $sql = "INSERT INTO Clientes(nome, email, data_nasc) VALUES ('$nome', '$email', '$data_nasc')";
-        $conexao->query($sql);
-        $nome = "";
-        $email = "";
-        $area_interesse = "";
+    if ($nome == "" || $email == "" || $data_nasc == "") {
+
+        $mensagem = "Preencha todos os campos!";
+
+    } else {
+
+        try {
+
+            $sql = "INSERT INTO clientes (nome, email, data_nasc)
+                    VALUES (:nome, :email, :data_nasc)";
+
+            $stmt = $pdo->prepare($sql);
+
+            $stmt->execute([
+                ':nome' => $nome,
+                ':email' => $email,
+                ':data_nasc' => $data_nasc
+            ]);
+
+            $mensagem = "Cadastro realizado com sucesso!";
+
+        } catch (PDOException $e) {
+
+            $mensagem = "Erro ao cadastrar usuário.";
+        }
     }
 }
-
 ?>
+
 
 
 <!DOCTYPE html>
@@ -116,6 +136,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
             background-color: black;
             border: solid #D3AD7F;
             border-radius: 10px;
+            color: white;
+            padding: 10px;
+            font-size: 17px;
         }
     </style>
 </head>

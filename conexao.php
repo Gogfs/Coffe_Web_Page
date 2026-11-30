@@ -1,7 +1,7 @@
 <?php
 try {
 
-$pdo = new PDO("mysql:host=localhost;dbname=Cafeteria;charset=utf8mb4","root","");
+$pdo = new PDO("mysql:host=localhost;dbname=cafeteria;charset=utf8mb4","root","");
 
 $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 

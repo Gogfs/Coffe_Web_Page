@@ -1,7 +1,7 @@
-create database Cafeteria;
-use Cafeteria;
+create database cafeteria;
+use cafeteria;
 
-create table Cientes
+create table clientes
 (
     id_cliente int primary key auto_increment,
 
